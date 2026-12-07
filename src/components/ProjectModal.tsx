@@ -11,13 +11,18 @@ interface ProjectModalProps {
 export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [project, onClose]);
 
   if (!project) {
@@ -53,7 +58,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-[#111111] bg-[#FAF9F6] p-6 md:p-8"
+        className="max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-[#111111] bg-[#FAF9F6] p-5 sm:p-6 md:p-8"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#E2E2DE] pb-4">
@@ -106,15 +111,15 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
           </div>
 
           <dl className="divide-y divide-[#E2E2DE] border-y border-[#E2E2DE]">
-            <div className="grid grid-cols-12 gap-2 py-3">
-              <dt className="col-span-4 text-[#737373]">{copy.integrations}</dt>
-              <dd className="col-span-8 text-[#111111]">
+            <div className="flex flex-col gap-1 py-3 sm:grid sm:grid-cols-12 sm:gap-2">
+              <dt className="text-[#737373] sm:col-span-4">{copy.integrations}</dt>
+              <dd className="text-[#111111] sm:col-span-8">
                 {project.integrations.join(' · ')}
               </dd>
             </div>
-            <div className="grid grid-cols-12 gap-2 py-3">
-              <dt className="col-span-4 text-[#737373]">{copy.stack}</dt>
-              <dd className="col-span-8 text-[#111111]">
+            <div className="flex flex-col gap-1 py-3 sm:grid sm:grid-cols-12 sm:gap-2">
+              <dt className="text-[#737373] sm:col-span-4">{copy.stack}</dt>
+              <dd className="text-[#111111] sm:col-span-8">
                 {project.stack.join(' · ')}
               </dd>
             </div>

@@ -9,7 +9,7 @@ export function Footer({ locale }: FooterProps) {
 
   return (
     <footer className="border-t border-[#E2E2DE] py-8">
-      <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-4 px-6 text-xs text-[#525252] sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-4 px-4 text-xs text-[#525252] sm:flex-row sm:items-center sm:px-6">
         <p>
           © {new Date().getFullYear()} {PROFILE_CONTACT.name} ·{' '}
           {PROFILE_CONTACT.location}
@@ -31,6 +31,14 @@ export function Footer({ locale }: FooterProps) {
             className="hover:text-[#111111] hover:underline hover:underline-offset-4"
           >
             GitHub
+          </a>
+          <a
+            href={PROFILE_CONTACT.devtoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#111111] hover:underline hover:underline-offset-4"
+          >
+            DEV.to
           </a>
           <a
             href="#top"

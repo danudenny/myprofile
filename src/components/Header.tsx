@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PROFILE_CONTACT, type Locale } from '../data/profile';
 
 interface HeaderProps {
@@ -9,18 +9,31 @@ interface HeaderProps {
 export function Header({ locale }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const navItems =
     locale === 'id'
       ? [
           { href: '#projects', label: 'Proyek' },
           { href: '#experience', label: 'Riwayat Kerja' },
           { href: '#skills', label: 'Keahlian' },
+          { href: '#blog', label: 'Blog' },
           { href: '#contact', label: 'Kontak' },
         ]
       : [
           { href: '#projects', label: 'Projects' },
           { href: '#experience', label: 'Experience' },
           { href: '#skills', label: 'Stack' },
+          { href: '#blog', label: 'Blog' },
           { href: '#contact', label: 'Contact' },
         ];
 
@@ -28,7 +41,7 @@ export function Header({ locale }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E2DE] bg-[#F7F7F5]/95 backdrop-blur-xs">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-8 px-6">
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6 md:gap-8">
         <a
           href="#top"
           className="whitespace-nowrap shrink-0 text-sm font-semibold tracking-tight text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
@@ -82,17 +95,17 @@ export function Header({ locale }: HeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-[#E2E2DE] bg-[#F7F7F5] px-6 py-4 md:hidden">
+        <div className="border-t border-[#E2E2DE] bg-[#F7F7F5] px-4 py-4 sm:px-6 md:hidden">
           <nav
             aria-label={locale === 'id' ? 'Navigasi seluler' : 'Mobile navigation'}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-1"
           >
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-sm text-[#111111] underline-offset-4 hover:underline"
+                className="inline-flex min-h-[42px] items-center text-sm text-[#111111] underline-offset-4 hover:underline"
               >
                 {item.label}
               </a>

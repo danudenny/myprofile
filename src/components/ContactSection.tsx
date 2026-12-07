@@ -20,7 +20,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
   const copy =
     locale === 'id'
       ? {
-          heading: '04. Kontak',
+          heading: '05. Kontak',
           subheading:
             'Tersedia untuk diskusi peran Technical Lead, Backend Engineering, arsitektur sistem, maupun kolaborasi proyek.',
           channelsTitle: 'Saluran Langsung',
@@ -29,6 +29,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
           locationLabel: 'Lokasi',
           linkedinLabel: 'LinkedIn',
           githubLabel: 'GitHub',
+          devtoLabel: 'DEV.to',
           cvLabel: 'Dokumen CV',
           cvAction: 'Unduh ATS CV (PDF)',
           copyBtn: 'Salin',
@@ -44,7 +45,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
           emailSecondaryCta: 'Kirim Email Langsung',
         }
       : {
-          heading: '04. Contact',
+          heading: '05. Contact',
           subheading:
             'Available for Technical Lead roles, Backend & Full-Stack Engineering discussions, and system architecture inquiries.',
           channelsTitle: 'Direct Channels',
@@ -53,6 +54,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
           locationLabel: 'Location',
           linkedinLabel: 'LinkedIn',
           githubLabel: 'GitHub',
+          devtoLabel: 'DEV.to',
           cvLabel: 'Resume / CV',
           cvAction: 'Download ATS CV (PDF)',
           copyBtn: 'Copy',
@@ -80,8 +82,8 @@ export function ContactSection({ locale }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-14 md:py-16">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section id="contact" className="cv-auto py-12 sm:py-14 md:py-16">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="border-b border-[#E2E2DE] pb-6">
           <h2 className="text-xl font-semibold tracking-tight text-[#111111] md:text-2xl">
             {copy.heading}
@@ -91,20 +93,20 @@ export function ContactSection({ locale }: ContactSectionProps) {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          <div className="border border-[#D4D4D0] bg-white p-6 lg:col-span-6">
+        <div className="mt-8 grid grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="border border-[#D4D4D0] bg-white p-5 sm:p-6 lg:col-span-6">
             <h3 className="border-b border-[#E2E2DE] pb-3 text-xs font-semibold uppercase tracking-wider text-[#111111]">
               {copy.channelsTitle}
             </h3>
 
             <dl className="divide-y divide-[#ECECE8] text-xs">
               <div className="flex items-center justify-between gap-3 py-3.5">
-                <div>
+                <div className="min-w-0">
                   <dt className="text-[#737373]">{copy.emailLabel}</dt>
                   <dd className="mt-1">
                     <a
                       href={`mailto:${PROFILE_CONTACT.email}`}
-                      className="font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]"
+                      className="break-all font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]"
                     >
                       {PROFILE_CONTACT.email}
                     </a>
@@ -195,6 +197,21 @@ export function ContactSection({ locale }: ContactSectionProps) {
               </div>
 
               <div className="py-3.5">
+                <dt className="text-[#737373]">{copy.devtoLabel}</dt>
+                <dd className="mt-1">
+                  <a
+                    href={PROFILE_CONTACT.devtoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]"
+                  >
+                    <span>{PROFILE_CONTACT.devtoLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-3.5">
                 <dt className="text-[#737373]">{copy.locationLabel}</dt>
                 <dd className="mt-1 text-[#111111]">{PROFILE_CONTACT.location}</dd>
               </div>
@@ -215,7 +232,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
             </dl>
           </div>
 
-          <div className="flex flex-col justify-between border border-[#D4D4D0] bg-white p-6 lg:col-span-6">
+          <div className="flex flex-col justify-between border border-[#D4D4D0] bg-white p-5 sm:p-6 lg:col-span-6">
             <div>
               <h3 className="border-b border-[#E2E2DE] pb-3 text-xs font-semibold uppercase tracking-wider text-[#111111]">
                 {copy.waTitle}

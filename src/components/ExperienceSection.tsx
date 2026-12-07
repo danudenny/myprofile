@@ -33,8 +33,11 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
         };
 
   return (
-    <section id="experience" className="border-b border-[#E2E2DE] py-14 md:py-16">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section
+      id="experience"
+      className="cv-auto border-b border-[#E2E2DE] py-12 sm:py-14 md:py-16"
+    >
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 border-b border-[#E2E2DE] pb-6 md:flex-row md:items-end">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-[#111111] md:text-2xl">

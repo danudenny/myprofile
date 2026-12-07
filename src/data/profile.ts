@@ -83,6 +83,9 @@ export const PROFILE_CONTACT = {
   linkedinUrl: 'https://linkedin.com/in/ddanu',
   githubLabel: 'github.com/danudenny',
   githubUrl: 'https://github.com/danudenny',
+  devtoUsername: 'danudenny',
+  devtoLabel: 'dev.to/danudenny',
+  devtoUrl: 'https://dev.to/danudenny',
   cvUrl: '/assets/aistudio/Denny_Danuwijaya_CV_ATS_c1b4cc79.pdf',
   cvFilename: 'Denny_Danuwijaya_CV_ATS.pdf',
 };

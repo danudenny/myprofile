@@ -32,8 +32,11 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
         };
 
   return (
-    <section id="skills" className="border-b border-[#E2E2DE] py-14 md:py-16">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section
+      id="skills"
+      className="cv-auto border-b border-[#E2E2DE] py-12 sm:py-14 md:py-16"
+    >
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="border-b border-[#E2E2DE] pb-6">
           <h2 className="text-xl font-semibold tracking-tight text-[#111111] md:text-2xl">
             {copy.heading}

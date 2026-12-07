@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useDeferredValue, useMemo, useState } from 'react';
 import {
   LIVE_PROJECTS,
   PRIVATE_PROJECTS,
@@ -13,7 +13,10 @@ import {
   filterPrivateProjects,
   filterProjects,
 } from '../utils/portfolio';
-import { ProjectModal } from './ProjectModal';
+
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 interface ProjectsSectionProps {
   locale: Locale;
@@ -22,11 +25,12 @@ interface ProjectsSectionProps {
 export function ProjectsSection({ locale }: ProjectsSectionProps) {
   const [category, setCategory] = useState<ProjectCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const filteredProjects = useMemo(
-    () => filterProjects(PROJECTS, category, searchQuery),
-    [category, searchQuery]
+    () => filterProjects(PROJECTS, category, deferredSearchQuery),
+    [category, deferredSearchQuery]
   );
 
   const showLiveLedger = category === 'all' || category === 'live';
@@ -34,13 +38,13 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
 
   const filteredLiveProjects = useMemo(() => {
     if (!showLiveLedger) return [];
-    return filterLiveProjects(LIVE_PROJECTS, searchQuery);
-  }, [showLiveLedger, searchQuery]);
+    return filterLiveProjects(LIVE_PROJECTS, deferredSearchQuery);
+  }, [showLiveLedger, deferredSearchQuery]);
 
   const filteredPrivateProjects = useMemo(() => {
     if (!showPrivateLedger) return [];
-    return filterPrivateProjects(PRIVATE_PROJECTS, searchQuery);
-  }, [showPrivateLedger, searchQuery]);
+    return filterPrivateProjects(PRIVATE_PROJECTS, deferredSearchQuery);
+  }, [showPrivateLedger, deferredSearchQuery]);
 
   const categories: { id: ProjectCategory; label: string }[] =
     locale === 'id'
@@ -146,8 +150,8 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
     filteredPrivateProjects.length > 0;
 
   return (
-    <section id="projects" className="border-b border-[#E2E2DE] py-14 md:py-16">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section id="projects" className="border-b border-[#E2E2DE] py-12 sm:py-14 md:py-16">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-[#111111] md:text-2xl">
@@ -245,7 +249,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                     <article
                       key={project.id}
                       data-testid="project-card"
-                      className={`flex flex-col justify-between border border-[#D4D4D0] bg-white p-6 transition-colors duration-150 hover:border-[#111111] ${
+                      className={`flex flex-col justify-between border border-[#D4D4D0] bg-white p-5 transition-colors duration-150 hover:border-[#111111] sm:p-6 ${
                         spanTwoCols ? 'md:col-span-2' : ''
                       }`}
                     >
@@ -462,11 +466,15 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
         )}
       </div>
 
-      <ProjectModal
-        project={selectedProject}
-        locale={locale}
-        onClose={() => setSelectedProject(null)}
-      />
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            locale={locale}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
